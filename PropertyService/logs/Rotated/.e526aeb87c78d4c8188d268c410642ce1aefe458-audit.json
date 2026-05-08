@@ -1,0 +1,35 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 14
+    },
+    "auditLog": "logs/Rotated/.e526aeb87c78d4c8188d268c410642ce1aefe458-audit.json",
+    "files": [
+        {
+            "date": 1782513912083,
+            "name": "logs/Rotated/2026-06-27-app.log",
+            "hash": "71447afdcc95c42810e16a2dee62bf321f327981536f29dd64c5696ef9f4f083"
+        },
+        {
+            "date": 1782669661960,
+            "name": "logs/Rotated/2026-06-28-app.log",
+            "hash": "e54e7098a18a54bc9379358f8f01fad90bc27c427f01f776e6b97f2ad8acb221"
+        },
+        {
+            "date": 1782675599899,
+            "name": "logs/Rotated/2026-06-29-app.log",
+            "hash": "0cf9dc505e7db66023ac08a08d0c7332005b7a584c98beed31d9a7e89aa17129"
+        },
+        {
+            "date": 1782759746477,
+            "name": "logs/Rotated/2026-06-30-app.log",
+            "hash": "450a9157aea989f44a23bebba91e6035446b8e52676c95c162ad0f2b5b5345ac"
+        },
+        {
+            "date": 1783610972217,
+            "name": "logs/Rotated/2026-07-09-app.log",
+            "hash": "1cb773400633bfdf5b7ecbe2b41c99adf35e57a04cd0d16761f9e8538dcfb06e"
+        }
+    ],
+    "hashType": "sha256"
+}
