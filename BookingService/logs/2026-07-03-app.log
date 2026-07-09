@@ -1,0 +1,72 @@
+{"level":"info","message":"Server is running on http://localhost:3001","timestamp":"07-03-2026 00:29:09","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Press Ctrl+C to stop the server.","timestamp":"07-03-2026 00:29:09","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Server is running on http://localhost:3001","timestamp":"07-03-2026 00:29:14","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Press Ctrl+C to stop the server.","timestamp":"07-03-2026 00:29:14","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Server is running on http://localhost:3001","timestamp":"07-03-2026 00:30:16","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Press Ctrl+C to stop the server.","timestamp":"07-03-2026 00:30:16","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Server is running on http://localhost:3001","timestamp":"07-03-2026 00:31:40","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Press Ctrl+C to stop the server.","timestamp":"07-03-2026 00:31:40","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Server is running on http://localhost:3001","timestamp":"07-03-2026 00:31:44","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Press Ctrl+C to stop the server.","timestamp":"07-03-2026 00:31:44","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Server is running on http://localhost:3001","timestamp":"07-03-2026 00:40:52","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Press Ctrl+C to stop the server.","timestamp":"07-03-2026 00:40:52","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Server is running on http://localhost:3001","timestamp":"07-03-2026 00:42:49","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Press Ctrl+C to stop the server.","timestamp":"07-03-2026 00:42:49","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Server is running on http://localhost:3001","timestamp":"07-03-2026 00:44:52","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Press Ctrl+C to stop the server.","timestamp":"07-03-2026 00:44:52","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Validating request body","timestamp":"07-03-2026 00:45:11","correlationId":"809c49aa-acc5-4c23-a9e7-c3fa7d56934b","data":{}}
+{"level":"info","message":"Request body is valid","timestamp":"07-03-2026 00:45:11","correlationId":"809c49aa-acc5-4c23-a9e7-c3fa7d56934b","data":{}}
+{"level":"info","message":"Validating request body","timestamp":"07-03-2026 00:45:14","correlationId":"5a91882e-8f46-49af-9cec-e95bd1305e20","data":{}}
+{"level":"info","message":"Request body is valid","timestamp":"07-03-2026 00:45:14","correlationId":"5a91882e-8f46-49af-9cec-e95bd1305e20","data":{}}
+{"level":"info","message":"Validating request body","timestamp":"07-03-2026 00:45:19","correlationId":"fca4cf4c-7e58-498b-9f52-2bd8a655b797","data":{}}
+{"level":"info","message":"Request body is valid","timestamp":"07-03-2026 00:45:19","correlationId":"fca4cf4c-7e58-498b-9f52-2bd8a655b797","data":{}}
+{"level":"info","message":"Server is running on http://localhost:3001","timestamp":"07-03-2026 00:46:52","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Press Ctrl+C to stop the server.","timestamp":"07-03-2026 00:46:52","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Server is running on http://localhost:3001","timestamp":"07-03-2026 00:46:57","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Press Ctrl+C to stop the server.","timestamp":"07-03-2026 00:46:57","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Validating request body","timestamp":"07-03-2026 00:47:09","correlationId":"7f19d755-d51f-4697-8a0c-42b48e2b4936","data":{}}
+{"level":"info","message":"Request body is valid","timestamp":"07-03-2026 00:47:09","correlationId":"7f19d755-d51f-4697-8a0c-42b48e2b4936","data":{}}
+{"level":"info","message":"Validating request body","timestamp":"07-03-2026 00:48:34","correlationId":"63349198-01f4-4d0e-b754-a20a1888d9da","data":{}}
+{"level":"info","message":"Request body is valid","timestamp":"07-03-2026 00:48:34","correlationId":"63349198-01f4-4d0e-b754-a20a1888d9da","data":{}}
+{"level":"info","message":"Validating request body","timestamp":"07-03-2026 00:48:35","correlationId":"fc506aea-8d9a-4e3d-b3f7-2fa3c2250df5","data":{}}
+{"level":"info","message":"Request body is valid","timestamp":"07-03-2026 00:48:35","correlationId":"fc506aea-8d9a-4e3d-b3f7-2fa3c2250df5","data":{}}
+{"level":"info","message":"Server is running on http://localhost:3001","timestamp":"07-03-2026 00:49:55","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Press Ctrl+C to stop the server.","timestamp":"07-03-2026 00:49:55","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Server is running on http://localhost:3001","timestamp":"07-03-2026 00:50:03","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Press Ctrl+C to stop the server.","timestamp":"07-03-2026 00:50:03","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Server is running on http://localhost:3001","timestamp":"07-03-2026 00:50:10","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Press Ctrl+C to stop the server.","timestamp":"07-03-2026 00:50:10","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Server is running on http://localhost:3001","timestamp":"07-03-2026 00:50:13","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Press Ctrl+C to stop the server.","timestamp":"07-03-2026 00:50:13","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Validating request body","timestamp":"07-03-2026 00:50:20","correlationId":"4fc4d0c7-ddba-41e9-9e7a-5f70e3dc3114","data":{}}
+{"level":"info","message":"Request body is valid","timestamp":"07-03-2026 00:50:20","correlationId":"4fc4d0c7-ddba-41e9-9e7a-5f70e3dc3114","data":{}}
+{"level":"info","message":"Validating request body","timestamp":"07-03-2026 00:50:25","correlationId":"311f2585-4f72-4708-835f-bfaba15a6c14","data":{}}
+{"level":"info","message":"Request body is valid","timestamp":"07-03-2026 00:50:25","correlationId":"311f2585-4f72-4708-835f-bfaba15a6c14","data":{}}
+{"level":"info","message":"Validating request body","timestamp":"07-03-2026 00:53:06","correlationId":"ea150967-7400-4c9b-9147-fc6f53884e58","data":{}}
+{"level":"info","message":"Request body is valid","timestamp":"07-03-2026 00:53:06","correlationId":"ea150967-7400-4c9b-9147-fc6f53884e58","data":{}}
+{"level":"info","message":"Validating request body","timestamp":"07-03-2026 00:53:07","correlationId":"682c1e4d-4a47-4c66-ab0d-b050b52de233","data":{}}
+{"level":"info","message":"Request body is valid","timestamp":"07-03-2026 00:53:07","correlationId":"682c1e4d-4a47-4c66-ab0d-b050b52de233","data":{}}
+{"level":"info","message":"Server is running on http://localhost:3001","timestamp":"07-03-2026 00:53:53","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Press Ctrl+C to stop the server.","timestamp":"07-03-2026 00:53:53","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Validating request body","timestamp":"07-03-2026 00:53:59","correlationId":"454881f1-a6b5-4209-a216-9323245f35ff","data":{}}
+{"level":"info","message":"Request body is valid","timestamp":"07-03-2026 00:53:59","correlationId":"454881f1-a6b5-4209-a216-9323245f35ff","data":{}}
+{"level":"info","message":"Server is running on http://localhost:3001","timestamp":"07-03-2026 00:58:15","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Press Ctrl+C to stop the server.","timestamp":"07-03-2026 00:58:15","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Server is running on http://localhost:3001","timestamp":"07-03-2026 00:58:22","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Press Ctrl+C to stop the server.","timestamp":"07-03-2026 00:58:22","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Validating request body","timestamp":"07-03-2026 00:58:26","correlationId":"40050e46-23a4-4249-95af-98131d6ae68f","data":{}}
+{"level":"info","message":"Request body is valid","timestamp":"07-03-2026 00:58:26","correlationId":"40050e46-23a4-4249-95af-98131d6ae68f","data":{}}
+{"level":"info","message":"Server is running on http://localhost:3001","timestamp":"07-03-2026 00:58:44","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Press Ctrl+C to stop the server.","timestamp":"07-03-2026 00:58:44","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Validating request body","timestamp":"07-03-2026 00:58:55","correlationId":"c0dbc22b-e8f6-49a4-abdc-eabfe5f36586","data":{}}
+{"level":"info","message":"Request body is valid","timestamp":"07-03-2026 00:58:55","correlationId":"c0dbc22b-e8f6-49a4-abdc-eabfe5f36586","data":{}}
+{"level":"info","message":"Validating request body","timestamp":"07-03-2026 00:59:03","correlationId":"68166cca-5d2d-4eeb-a24c-e40a8ec6649b","data":{}}
+{"level":"info","message":"Request body is valid","timestamp":"07-03-2026 00:59:03","correlationId":"68166cca-5d2d-4eeb-a24c-e40a8ec6649b","data":{}}
+{"level":"info","message":"Validating request body","timestamp":"07-03-2026 00:59:13","correlationId":"e3d9ad11-5ea2-4fe5-8827-57857feab000","data":{}}
+{"level":"info","message":"Request body is valid","timestamp":"07-03-2026 00:59:13","correlationId":"e3d9ad11-5ea2-4fe5-8827-57857feab000","data":{}}
+{"level":"info","message":"Server is running on http://localhost:3001","timestamp":"07-03-2026 01:00:33","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Press Ctrl+C to stop the server.","timestamp":"07-03-2026 01:00:33","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Server is running on http://localhost:3001","timestamp":"07-03-2026 01:00:39","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Press Ctrl+C to stop the server.","timestamp":"07-03-2026 01:00:39","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Server is running on http://localhost:3001","timestamp":"07-03-2026 01:00:41","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Press Ctrl+C to stop the server.","timestamp":"07-03-2026 01:00:41","correlationId":"unknown-error-while-creating-correlation-id","data":{}}

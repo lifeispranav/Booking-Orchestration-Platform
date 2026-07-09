@@ -1,0 +1,60 @@
+{"level":"info","message":"Server is running on http://localhost:3001","timestamp":"07-09-2026 21:18:37","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Press Ctrl+C to stop the server.","timestamp":"07-09-2026 21:18:37","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Connected to Redis","timestamp":"07-09-2026 21:18:37","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Server is running on http://localhost:3001","timestamp":"07-09-2026 21:27:27","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Press Ctrl+C to stop the server.","timestamp":"07-09-2026 21:27:27","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Connected to Redis","timestamp":"07-09-2026 21:27:27","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Server is running on http://localhost:3001","timestamp":"07-09-2026 21:28:02","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Press Ctrl+C to stop the server.","timestamp":"07-09-2026 21:28:02","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Connected to Redis","timestamp":"07-09-2026 21:28:02","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Server is running on http://localhost:3001","timestamp":"07-09-2026 21:29:04","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Press Ctrl+C to stop the server.","timestamp":"07-09-2026 21:29:04","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Connected to Redis","timestamp":"07-09-2026 21:29:04","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Connected to Redis","timestamp":"07-09-2026 21:29:04","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Server is running on http://localhost:3001","timestamp":"07-09-2026 21:29:53","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Press Ctrl+C to stop the server.","timestamp":"07-09-2026 21:29:53","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Connected to Redis","timestamp":"07-09-2026 21:29:53","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Validating request body","timestamp":"07-09-2026 21:30:02","correlationId":"b711a9a8-fb1c-495d-83e7-23894737d449","data":{}}
+{"level":"info","message":"Request body is valid","timestamp":"07-09-2026 21:30:02","correlationId":"b711a9a8-fb1c-495d-83e7-23894737d449","data":{}}
+{"level":"error","message":"AppError: Property not found","timestamp":"07-09-2026 21:30:02","correlationId":"b711a9a8-fb1c-495d-83e7-23894737d449","data":{"statusCode":404,"stack":"NotFoundError: Property not found\n    at /Users/pranav/Developer/Summer 2026/Sanket_L4/BookingService/src/services/property.client.ts:19:19\n    at Generator.throw (<anonymous>)\n    at rejected (/Users/pranav/Developer/Summer 2026/Sanket_L4/BookingService/src/services/property.client.ts:6:65)\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)"}}
+{"level":"info","message":"Server is running on http://localhost:3001","timestamp":"07-09-2026 21:30:21","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Press Ctrl+C to stop the server.","timestamp":"07-09-2026 21:30:21","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Connected to Redis","timestamp":"07-09-2026 21:30:21","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Validating request body","timestamp":"07-09-2026 21:30:38","correlationId":"aaa0c6a2-4622-45db-8730-5ea3471ce037","data":{}}
+{"level":"info","message":"Request body is valid","timestamp":"07-09-2026 21:30:38","correlationId":"aaa0c6a2-4622-45db-8730-5ea3471ce037","data":{}}
+{"level":"error","message":"AppError: Error fetching property details","timestamp":"07-09-2026 21:30:38","correlationId":"aaa0c6a2-4622-45db-8730-5ea3471ce037","data":{"statusCode":500,"stack":"InternalServerError: Error fetching property details\n    at /Users/pranav/Developer/Summer 2026/Sanket_L4/BookingService/src/services/property.client.ts:21:15\n    at Generator.throw (<anonymous>)\n    at rejected (/Users/pranav/Developer/Summer 2026/Sanket_L4/BookingService/src/services/property.client.ts:6:65)\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)"}}
+{"level":"info","message":"Validating request body","timestamp":"07-09-2026 21:31:33","correlationId":"9504ac5f-82ca-46c3-8a43-051fd8b9eab6","data":{}}
+{"level":"info","message":"Request body is valid","timestamp":"07-09-2026 21:31:33","correlationId":"9504ac5f-82ca-46c3-8a43-051fd8b9eab6","data":{}}
+{"level":"info","message":"Acquiring lock for resource: property:1:2026-08-01T12:00:00Z:2026-08-03T12:00:00Z","timestamp":"07-09-2026 21:31:33","correlationId":"9504ac5f-82ca-46c3-8a43-051fd8b9eab6","data":{"ttl":60000}}
+{"level":"info","message":"Booking created successfully","timestamp":"07-09-2026 21:31:33","correlationId":"9504ac5f-82ca-46c3-8a43-051fd8b9eab6","data":{"bookingId":1,"idempotencyKey":"12a83bd7-c712-4688-84c2-e5964ba92c0b"}}
+{"level":"info","message":"Server is running on http://localhost:3001","timestamp":"07-09-2026 21:36:30","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Press Ctrl+C to stop the server.","timestamp":"07-09-2026 21:36:30","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Connected to Redis","timestamp":"07-09-2026 21:36:30","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Server is running on http://localhost:3001","timestamp":"07-09-2026 21:36:39","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Press Ctrl+C to stop the server.","timestamp":"07-09-2026 21:36:39","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Connected to Redis","timestamp":"07-09-2026 21:36:39","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Server is running on http://localhost:3001","timestamp":"07-09-2026 21:36:50","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Press Ctrl+C to stop the server.","timestamp":"07-09-2026 21:36:50","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Connected to Redis","timestamp":"07-09-2026 21:36:50","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Server is running on http://localhost:3001","timestamp":"07-09-2026 21:37:19","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Press Ctrl+C to stop the server.","timestamp":"07-09-2026 21:37:19","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Connected to Redis","timestamp":"07-09-2026 21:37:19","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Validating request body","timestamp":"07-09-2026 21:39:37","correlationId":"c5abec52-48ff-4cfe-b82e-70ae1772bb17","data":{}}
+{"level":"info","message":"Request body is valid","timestamp":"07-09-2026 21:39:37","correlationId":"c5abec52-48ff-4cfe-b82e-70ae1772bb17","data":{}}
+{"level":"info","message":"Acquiring lock for resource: property:1:2026-09-01T12:00:00Z:2026-09-03T12:00:00Z","timestamp":"07-09-2026 21:39:37","correlationId":"c5abec52-48ff-4cfe-b82e-70ae1772bb17","data":{"ttl":60000}}
+{"level":"info","message":"Booking created successfully","timestamp":"07-09-2026 21:39:37","correlationId":"c5abec52-48ff-4cfe-b82e-70ae1772bb17","data":{"bookingId":2,"idempotencyKey":"020edc92-3398-4777-99c2-162a16b055ab"}}
+{"level":"info","message":"Confirming booking for idempotency key: 020edc92-3398-4777-99c2-162a16b055ab","timestamp":"07-09-2026 21:39:44","correlationId":"d17ae573-0cf8-4ca4-a8d6-fc8bfbf3ac39","data":{}}
+{"level":"info","message":"Booking confirmed successfully","timestamp":"07-09-2026 21:39:44","correlationId":"d17ae573-0cf8-4ca4-a8d6-fc8bfbf3ac39","data":{"bookingId":2}}
+{"level":"info","message":"Email added to queue","timestamp":"07-09-2026 21:39:44","correlationId":"d17ae573-0cf8-4ca4-a8d6-fc8bfbf3ac39","data":{"to":"test5@example.com","subject":"Your Booking is Confirmed!","correlationId":"d17ae573-0cf8-4ca4-a8d6-fc8bfbf3ac39"}}
+{"level":"info","message":"Server is running on http://localhost:3001","timestamp":"07-09-2026 21:54:36","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Press Ctrl+C to stop the server.","timestamp":"07-09-2026 21:54:36","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Connected to Redis","timestamp":"07-09-2026 21:54:36","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Server is running on http://localhost:3001","timestamp":"07-09-2026 21:54:46","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Press Ctrl+C to stop the server.","timestamp":"07-09-2026 21:54:46","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Connected to Redis","timestamp":"07-09-2026 21:54:46","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Server is running on http://localhost:3001","timestamp":"07-09-2026 21:55:05","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Press Ctrl+C to stop the server.","timestamp":"07-09-2026 21:55:05","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Connected to Redis","timestamp":"07-09-2026 21:55:05","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Server is running on http://localhost:3001","timestamp":"07-09-2026 21:57:48","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Press Ctrl+C to stop the server.","timestamp":"07-09-2026 21:57:48","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Connected to Redis","timestamp":"07-09-2026 21:57:48","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
