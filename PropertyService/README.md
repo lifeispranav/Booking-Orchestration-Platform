@@ -63,3 +63,10 @@ Because property creation implies hosting privileges, the Property Service does 
 | **Endpoint** | `GET /api/v1/properties/:id` |
 | **Description** | Public endpoint to fetch comprehensive details of a specific property listing. Used extensively by the `BookingService` prior to executing a distributed lock. |
 | **Auth Required** | `None` |
+
+### 4. System Health
+| Details | Description |
+|---|---|
+| **Endpoint** | `GET /api/v1/ping` |
+| **Description** | Liveness probe to verify the service is running. |
+| **Auth Required** | `None` |
