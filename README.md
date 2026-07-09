@@ -9,22 +9,53 @@ Built with Node.js, TypeScript, Express, Sequelize, Prisma, Redis (Redlock + Bul
 ## High-Level Architecture
 
 ```mermaid
-graph TD
-    Client((Client)) -->|All HTTP Traffic| Gateway["UserService<br/>API Gateway<br/>Port 3000"]
+flowchart TD
+    %% Custom Styling
+    classDef client fill:#f9f9f9,stroke:#333,stroke-width:2px,color:#333;
+    classDef gateway fill:#ff9f43,stroke:#d35400,stroke-width:3px,color:#fff,font-weight:bold;
+    classDef service fill:#0984e3,stroke:#006266,stroke-width:2px,color:#fff;
+    classDef db fill:#00b894,stroke:#008b74,stroke-width:2px,color:#fff;
+    classDef cache fill:#d63031,stroke:#b33939,stroke-width:2px,color:#fff;
+    classDef queue fill:#6c5ce7,stroke:#4834d4,stroke-width:2px,color:#fff;
 
-    Gateway -->|Proxy: /bookings<br/>Headers: x-user-id, x-user-role,<br/>x-correlation-id| BookingSvc["BookingService<br/>Port 3001"]
-    Gateway -->|Proxy: /properties<br/>Headers: x-user-id, x-user-role| PropertySvc["PropertyService<br/>Port 3002"]
+    Client((📱 Client App)):::client
 
-    BookingSvc -.->|GET /users/:id<br/>Hydrate user data| Gateway
-    BookingSvc -.->|GET /properties/:id<br/>Validate property| PropertySvc
+    subgraph "External Boundary"
+        Gateway{"UserService<br/>(API Gateway :3000)"}:::gateway
+    end
 
-    BookingSvc -->|Distributed Lock<br/>Redlock Algorithm| Redis[(Redis<br/>Port 6379)]
-    BookingSvc -->|Enqueue Email Job| BullMQ["BullMQ Queue<br/>in Redis"]
-    BullMQ -->|Worker Consumes Job| NotifSvc["NotificationService<br/>Port 3004"]
+    subgraph "Internal Compute Layer"
+        BookingSvc["BookingService<br/>(Orchestrator :3001)"]:::service
+        PropertySvc["PropertyService<br/>(Listings :3002)"]:::service
+        NotifSvc["NotificationService<br/>(Worker Node :3004)"]:::service
+    end
 
-    Gateway --> UserDB[(MySQL<br/>airbnb_dev)]
-    BookingSvc --> BookingDB[(MySQL<br/>airbnb_booking_dev)]
-    PropertySvc --> PropertyDB[(MySQL<br/>airbnb_property_dev)]
+    subgraph "State & Data Layer"
+        UserDB[(MySQL<br/>Users)]:::db
+        BookingDB[(MySQL<br/>Bookings)]:::db
+        PropertyDB[(MySQL<br/>Properties)]:::db
+        Redis[(Redis<br/>Locks)]:::cache
+        BullMQ[/"BullMQ<br/>(Queue)"/]:::queue
+    end
+
+    %% Routing
+    Client == "HTTP / Bearer JWT" ==> Gateway
+    Gateway -- "Proxies /bookings" --> BookingSvc
+    Gateway -- "Proxies /properties" --> PropertySvc
+
+    %% Internal Communication
+    BookingSvc -. "Hydrate User Data" .-> Gateway
+    BookingSvc -. "Validate Property" .-> PropertySvc
+
+    %% State Management
+    BookingSvc == "Acquires Redlock" ==> Redis
+    BookingSvc == "Enqueues Email" ==> BullMQ
+    BullMQ -. "Consumes Job" .-> NotifSvc
+
+    %% Database Connections
+    Gateway --> UserDB
+    BookingSvc --> BookingDB
+    PropertySvc --> PropertyDB
 ```
 
 ---
