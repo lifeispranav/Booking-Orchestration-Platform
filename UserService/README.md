@@ -89,6 +89,44 @@ Every request passes through the following middleware chain in order:
 
 Base URL: `http://localhost:3000`
 
+### Route Summary
+
+**Authentication** (`/api/v1/auth`)
+
+| Method | Endpoint | Auth | Description |
+|---|---|---|---|
+| `POST` | `/api/v1/auth/register` | None | Register a new user |
+| `POST` | `/api/v1/auth/login` | None | Authenticate, receive JWT |
+| `GET` | `/api/v1/auth/profile` | Bearer JWT | Get authenticated user's profile |
+| `GET` | `/api/v1/auth/users/:id` | Internal | Fetch user by ID (used by downstream services) |
+
+**Properties** (`/api/v1/properties`)
+
+| Method | Endpoint | Auth | Description |
+|---|---|---|---|
+| `GET` | `/api/v1/properties` | None | List all property listings |
+| `GET` | `/api/v1/properties/:id` | None | Get a single property by ID |
+| `POST` | `/api/v1/properties` | Bearer JWT (HOST/ADMIN) | Create a new property listing |
+
+**Bookings** (`/api/v1/bookings`)
+
+| Method | Endpoint | Auth | Description |
+|---|---|---|---|
+| `POST` | `/api/v1/bookings` | Bearer JWT | Create a booking (acquires distributed lock) |
+| `POST` | `/api/v1/bookings/confirm/:idempotencyKey` | Bearer JWT | Confirm a pending booking (ACID transaction) |
+| `GET` | `/api/v1/bookings/:id` | Bearer JWT | Get a booking by ID |
+| `GET` | `/api/v1/bookings/user/:userId` | Bearer JWT (Owner/ADMIN) | Get all bookings for a user |
+| `POST` | `/api/v1/bookings/cancel/:id` | Bearer JWT (Owner/ADMIN) | Cancel a booking |
+
+**Health**
+
+| Method | Endpoint | Auth | Description |
+|---|---|---|---|
+| `GET` | `/ping` | None | Root-level liveness probe |
+| `GET` | `/health` | None | Service health with uptime and timestamp |
+
+---
+
 ### Authentication Routes (`/api/v1/auth`)
 
 ---

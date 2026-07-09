@@ -81,6 +81,22 @@ Base URL: `http://localhost:3002` (internal only, accessed via gateway)
 
 All routes are prefixed with `/api/v1/properties`.
 
+### Route Summary
+
+**Properties** (`/api/v1/properties`)
+
+| Method | Endpoint | Auth | Description |
+|---|---|---|---|
+| `POST` | `/api/v1/properties` | Internal (`x-user-id`, HOST/ADMIN) | Create a new property listing |
+| `GET` | `/api/v1/properties` | None (public) | List all property listings |
+| `GET` | `/api/v1/properties/:id` | None (public) | Get a single property by ID |
+
+**Health** (`/api/v1/ping`)
+
+| Method | Endpoint | Auth | Description |
+|---|---|---|---|
+| `GET` | `/api/v1/ping` | None | Liveness probe |
+
 ---
 
 #### `POST /api/v1/properties`

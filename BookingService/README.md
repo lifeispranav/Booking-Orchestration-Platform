@@ -175,6 +175,18 @@ Base URL: `http://localhost:3001` (internal only, accessed via gateway)
 
 All routes are prefixed with `/api/v1/bookings` and require the `internalAuthMiddleware` (expects `x-user-id` header).
 
+### Route Summary
+
+**Bookings** (`/api/v1/bookings`)
+
+| Method | Endpoint | Auth | Description |
+|---|---|---|---|
+| `POST` | `/api/v1/bookings` | Internal (`x-user-id`) | Create booking, acquire distributed lock |
+| `POST` | `/api/v1/bookings/confirm/:idempotencyKey` | Internal (`x-user-id`) | Confirm with `SELECT ... FOR UPDATE` transaction |
+| `GET` | `/api/v1/bookings/:id` | Internal (`x-user-id`) | Fetch a single booking by ID |
+| `GET` | `/api/v1/bookings/user/:userId` | Internal (`x-user-id`, Owner/ADMIN) | Fetch all bookings for a user |
+| `POST` | `/api/v1/bookings/cancel/:id` | Internal (`x-user-id`, Owner/ADMIN) | Cancel a booking |
+
 ---
 
 #### `POST /api/v1/bookings`
