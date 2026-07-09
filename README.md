@@ -40,30 +40,17 @@ graph TD
 - **Distributed Request Tracing**: Utilizes `async_hooks` (AsyncLocalStorage) to seamlessly propagate a unique `x-correlation-id` across HTTP proxies and asynchronous Redis message queues (BullMQ), allowing end-to-end lifecycle tracing of a single request across multiple microservices.
 - **Fail-Fast Configuration Validation**: Integrates `Zod` environment validation at the startup phase of every microservice to instantly crash the service if critical secrets or variables are missing, averting unexpected runtime failures.
 
-## API Documentation Overview
+## Interactive API Documentation (Swagger)
 
-The primary entry point for all external traffic is the **UserService API Gateway (`http://localhost:3000`)**. Below is a high-level overview of the routes. For detailed payloads, please see the individual service documentation.
+To maintain a clean architectural document, the exhaustive list of API endpoints is dynamically rendered via **Swagger (OpenAPI 3.0)**. 
 
-### Authentication Endpoints (UserService)
-| Method | Endpoint | Description | Auth Required |
-|--------|----------|-------------|---------------|
-| **POST** | `/api/v1/auth/signup` | Register a new user | None |
-| **POST** | `/api/v1/auth/signin` | Authenticate and retrieve a JWT | None |
+Since the `UserService` acts as the API Gateway for all external traffic, simply start the application and navigate to:
 
-### Properties (Proxied to PropertyService)
-| Method | Endpoint | Description | Auth Required |
-|--------|----------|-------------|---------------|
-| **GET**  | `/api/v1/properties` | Retrieve a list of all active properties | None |
-| **GET**  | `/api/v1/properties/:id` | Retrieve specific property details | None |
-| **POST** | `/api/v1/properties` | Create a new property | `HOST` or `ADMIN` Token |
+```
+http://localhost:3000/api-docs
+```
 
-### Bookings (Proxied to BookingService)
-| Method | Endpoint | Description | Auth Required |
-|--------|----------|-------------|---------------|
-| **POST** | `/api/v1/bookings` | Create a preliminary booking reservation, acquiring a lock | Valid Token |
-| **POST** | `/api/v1/bookings/confirm/:idempotencyKey` | Confirms the booking and charges the amount | Valid Token |
-| **GET**  | `/api/v1/bookings/user/:userId` | Fetch all bookings for a user | User's Token or `ADMIN` |
-| **POST** | `/api/v1/bookings/cancel/:id` | Cancel an existing booking | User's Token or `ADMIN` |
+The Swagger UI provides a beautiful, interactive interface allowing you to dynamically test all routes (Authentication, Properties, Bookings) and securely pass Bearer Tokens.
 
 ## Run the Application Locally
 

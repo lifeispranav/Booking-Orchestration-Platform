@@ -1,5 +1,8 @@
 import express from 'express';
 import type { Express } from 'express';
+import swaggerUi from 'swagger-ui-express';
+import fs from 'fs';
+import path from 'path';
 
 import { attachCorrelationMiddleware } from './middlewares/correlation.middleware';
 import { genericErrorHandler } from './middlewares/error.middleware';
@@ -21,6 +24,10 @@ app.use(attachCorrelationMiddleware);
 // Registering all the routers
 app.use('/ping', pingRouter);
 app.use('/api', apiRouter);
+
+// Swagger Documentation
+const swaggerDocument = JSON.parse(fs.readFileSync(path.join(__dirname, '../swagger.json'), 'utf8'));
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
 // Health check
 app.get('/health', (_req, res) => {

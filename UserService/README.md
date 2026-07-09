@@ -33,74 +33,14 @@ graph TD
 As the API Gateway, the User Service holds the responsibility of stripping any potentially spoofed headers from external clients and injecting mathematically verified claims from the JWT.
 It generates a unique `correlationId` using the `uuid` library for every incoming request and passes it to downstream services alongside `x-user-id` and `x-user-role`.
 
-## API Documentation
+## Interactive API Documentation (Swagger)
 
-As the API Gateway, the `UserService` directly handles Authentication and proxies requests to `BookingService` and `PropertyService`. Below is the comprehensive list of routes exposed by this gateway.
+To avoid cluttering this README with dozens of endpoints and JSON payloads, we have fully integrated **Swagger (OpenAPI 3.0)** directly into the Gateway!
 
-### 1. Authentication Routes (`/api/v1/auth`)
+Once you start the `UserService` locally, you can access the interactive API documentation at:
 
-| Method | Endpoint | Description | Auth Required |
-|---|---|---|---|
-| **POST** | `/register` | Registers a new user account. | `None` |
-| **POST** | `/login` | Authenticates a user and issues a JWT token. | `None` |
-| **GET** | `/profile` | Fetches the authenticated user's profile data. | `Valid JWT` |
-| **GET** | `/users/:id` | Internal endpoint utilized heavily by downstream microservices (like `BookingService`) to dynamically hydrate user profile information before enqueuing notification tasks. | `None (Internal)` |
-
-**Example Request Payload (`POST /register`):**
-```json
-{
-  "firstName": "John",
-  "lastName": "Doe",
-  "email": "john@example.com",
-  "password": "securepassword",
-  "role": "GUEST" 
-}
+```
+http://localhost:3000/api-docs
 ```
 
-### 2. Property Routes (`/api/v1/properties`)
-*Proxied to the internal `PropertyService`.*
-
-| Method | Endpoint | Description | Auth Required |
-|---|---|---|---|
-| **GET** | `/` | A public endpoint retrieving a list of all active properties available for booking. | `None` |
-| **GET** | `/:id` | Public endpoint to fetch comprehensive details of a specific property listing. | `None` |
-| **POST** | `/` | Allows an authorized host or admin to create a new listing. The `hostId` is securely injected server-side to prevent spoofing. | `HOST` or `ADMIN` JWT |
-
-**Example Request Payload (`POST /`):**
-```json
-{
-  "name": "Luxury Oceanfront Villa",
-  "description": "A beautiful villa on the beach",
-  "addressId": 12,
-  "pricePerNight": 450.00,
-  "maxGuests": 6
-}
-```
-
-### 3. Booking Routes (`/api/v1/bookings`)
-*Proxied to the internal `BookingService`. All booking routes inherently require authentication.*
-
-| Method | Endpoint | Description | Auth Required |
-|---|---|---|---|
-| **POST** | `/` | Places a temporary hold/reservation on a property. Acquires a distributed lock to prevent overlapping dates. Returns an `idempotencyKey`. | `Valid JWT` |
-| **POST** | `/confirm/:idempotencyKey` | Finalizes the reservation using the provided idempotency key within an ACID transaction. Emits an async event to the notification queue. | `Valid JWT` |
-| **GET** | `/:id` | Fetches a specific booking by its ID. | `Valid JWT` |
-| **GET** | `/user/:userId` | Retrieves all bookings for a specific user. Authorization rules ensure a user can only access their own data, unless accessed by an `ADMIN`. | `Valid JWT` |
-| **POST** | `/cancel/:id` | Cancels an active reservation. Users can only cancel their own reservations. | `Valid JWT` |
-
-**Example Request Payload (`POST /`):**
-```json
-{
-  "propertyId": 1,
-  "totalGuests": 2,
-  "bookingAmount": 300,
-  "checkInDate": "2026-09-01T12:00:00Z",
-  "checkOutDate": "2026-09-03T12:00:00Z"
-}
-```
-
-### 4. System Health (`/api/v1/ping`)
-
-| Method | Endpoint | Description | Auth Required |
-|---|---|---|---|
-| **GET** | `/` | Liveness probe to verify the Gateway is running and accepting HTTP requests. | `None` |
+From there, you can interact with every single endpoint across the entire microservice ecosystem, including Authentication, Bookings, Properties, and Health Checks. You can even securely authenticate and pass Bearer Tokens directly within the Swagger UI to test protected routes.
