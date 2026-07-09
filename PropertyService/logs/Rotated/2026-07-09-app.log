@@ -1,0 +1,29 @@
+{"level":"info","message":"PropertyService running on port 3000","timestamp":"07-09-2026 21:10:30","correlationId":"unknown-correlation-id"}
+{"level":"info","message":"Press Ctrl+C to stop the server","timestamp":"07-09-2026 21:10:30","correlationId":"unknown-correlation-id"}
+{"level":"info","message":"PropertyService running on port 3001","timestamp":"07-09-2026 21:11:08","correlationId":"unknown-correlation-id"}
+{"level":"info","message":"Press Ctrl+C to stop the server","timestamp":"07-09-2026 21:11:08","correlationId":"unknown-correlation-id"}
+{"level":"info","message":"Validating request body","timestamp":"07-09-2026 21:12:08","correlationId":"51cd21bb-284e-47b8-b3a9-011bc96596aa"}
+{"level":"info","message":"Request body is valid","timestamp":"07-09-2026 21:12:08","correlationId":"51cd21bb-284e-47b8-b3a9-011bc96596aa"}
+{"level":"info","message":"Property created successfully","timestamp":"07-09-2026 21:12:08","correlationId":"51cd21bb-284e-47b8-b3a9-011bc96596aa","propertyId":1}
+{"level":"info","message":"Ping request received","timestamp":"07-09-2026 21:26:39","correlationId":"e4034a5d-685f-4e6c-b6b1-9ce134b71a92"}
+{"level":"info","message":"PropertyService running on port 3001","timestamp":"07-09-2026 21:30:28","correlationId":"unknown-correlation-id"}
+{"level":"info","message":"Press Ctrl+C to stop the server","timestamp":"07-09-2026 21:30:28","correlationId":"unknown-correlation-id"}
+{"level":"info","message":"PropertyService running on port 3002","timestamp":"07-09-2026 21:31:23","correlationId":"unknown-correlation-id"}
+{"level":"info","message":"Press Ctrl+C to stop the server","timestamp":"07-09-2026 21:31:23","correlationId":"unknown-correlation-id"}
+{"level":"info","message":"PropertyService running on port 3002","timestamp":"07-09-2026 21:54:11","correlationId":"unknown-correlation-id"}
+{"level":"info","message":"Press Ctrl+C to stop the server","timestamp":"07-09-2026 21:54:11","correlationId":"unknown-correlation-id"}
+{"level":"info","message":"PropertyService running on port 3002","timestamp":"07-09-2026 21:54:11","correlationId":"unknown-correlation-id"}
+{"level":"info","message":"Press Ctrl+C to stop the server","timestamp":"07-09-2026 21:54:11","correlationId":"unknown-correlation-id"}
+{"level":"info","message":"PropertyService running on port 3002","timestamp":"07-09-2026 21:54:19","correlationId":"unknown-correlation-id"}
+{"level":"info","message":"Press Ctrl+C to stop the server","timestamp":"07-09-2026 21:54:19","correlationId":"unknown-correlation-id"}
+{"level":"info","message":"PropertyService running on port 3002","timestamp":"07-09-2026 21:54:19","correlationId":"unknown-correlation-id"}
+{"level":"info","message":"Press Ctrl+C to stop the server","timestamp":"07-09-2026 21:54:19","correlationId":"unknown-correlation-id"}
+{"level":"info","message":"PropertyService running on port 3002","timestamp":"07-09-2026 21:54:27","correlationId":"unknown-correlation-id"}
+{"level":"info","message":"Press Ctrl+C to stop the server","timestamp":"07-09-2026 21:54:27","correlationId":"unknown-correlation-id"}
+{"level":"info","message":"PropertyService running on port 3002","timestamp":"07-09-2026 21:54:27","correlationId":"unknown-correlation-id"}
+{"level":"info","message":"Press Ctrl+C to stop the server","timestamp":"07-09-2026 21:54:27","correlationId":"unknown-correlation-id"}
+{"level":"error","message":"Unhandled error: Access denied. Requires one of the following roles: HOST, ADMIN","timestamp":"07-09-2026 21:55:29","correlationId":"0fb2183c-9030-4917-9666-fe384bc70a84","stack":"UnauthorizedError: Access denied. Requires one of the following roles: HOST, ADMIN\n    at /Users/pranav/Developer/Summer 2026/Sanket_L4/PropertyService/src/middlewares/role.middleware.ts:14:23\n    at Layer.handleRequest (/Users/pranav/Developer/Summer 2026/Sanket_L4/PropertyService/node_modules/router/lib/layer.js:152:17)\n    at next (/Users/pranav/Developer/Summer 2026/Sanket_L4/PropertyService/node_modules/router/lib/route.js:157:13)\n    at internalAuthMiddleware (/Users/pranav/Developer/Summer 2026/Sanket_L4/PropertyService/src/middlewares/internalAuth.middleware.ts:16:9)\n    at Layer.handleRequest (/Users/pranav/Developer/Summer 2026/Sanket_L4/PropertyService/node_modules/router/lib/layer.js:152:17)\n    at next (/Users/pranav/Developer/Summer 2026/Sanket_L4/PropertyService/node_modules/router/lib/route.js:157:13)\n    at Route.dispatch (/Users/pranav/Developer/Summer 2026/Sanket_L4/PropertyService/node_modules/router/lib/route.js:117:3)\n    at handle (/Users/pranav/Developer/Summer 2026/Sanket_L4/PropertyService/node_modules/router/index.js:435:11)\n    at Layer.handleRequest (/Users/pranav/Developer/Summer 2026/Sanket_L4/PropertyService/node_modules/router/lib/layer.js:152:17)\n    at /Users/pranav/Developer/Summer 2026/Sanket_L4/PropertyService/node_modules/router/index.js:295:15","name":"UnauthorizedError"}
+{"level":"info","message":"PropertyService running on port 3002","timestamp":"07-09-2026 21:57:33","correlationId":"unknown-correlation-id"}
+{"level":"info","message":"Press Ctrl+C to stop the server","timestamp":"07-09-2026 21:57:33","correlationId":"unknown-correlation-id"}
+{"level":"info","message":"PropertyService running on port 3002","timestamp":"07-09-2026 21:57:33","correlationId":"unknown-correlation-id"}
+{"level":"info","message":"Press Ctrl+C to stop the server","timestamp":"07-09-2026 21:57:33","correlationId":"unknown-correlation-id"}

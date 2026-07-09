@@ -36,31 +36,42 @@ It generates a unique `correlationId` using the `uuid` library for every incomin
 ## API Documentation
 
 ### 1. User Signup
-- **Endpoint**: `POST /api/v1/auth/signup`
-- **Description**: Registers a new user account.
-- **Body payload**:
-  ```json
-  {
-    "firstName": "John",
-    "lastName": "Doe",
-    "email": "john@example.com",
-    "password": "securepassword",
-    "role": "GUEST" 
-  }
-  ```
+| Details | Description |
+|---|---|
+| **Endpoint** | `POST /api/v1/auth/signup` |
+| **Description** | Registers a new user account. |
+| **Auth Required** | `None` |
+
+**Request Payload:**
+```json
+{
+  "firstName": "John",
+  "lastName": "Doe",
+  "email": "john@example.com",
+  "password": "securepassword",
+  "role": "GUEST" 
+}
+```
 
 ### 2. User Signin
-- **Endpoint**: `POST /api/v1/auth/signin`
-- **Description**: Authenticates a user and issues a JWT token.
-- **Body payload**:
-  ```json
-  {
-    "email": "john@example.com",
-    "password": "securepassword"
-  }
-  ```
-- **Response**: Returns a Bearer Token for subsequent API requests.
+| Details | Description |
+|---|---|
+| **Endpoint** | `POST /api/v1/auth/signin` |
+| **Description** | Authenticates a user and issues a JWT token. |
+| **Auth Required** | `None` |
+
+**Request Payload:**
+```json
+{
+  "email": "john@example.com",
+  "password": "securepassword"
+}
+```
+**Response**: Returns a JSON payload containing the authenticated `token`.
 
 ### 3. Get User Details
-- **Endpoint**: `GET /api/v1/auth/users/:id`
-- **Description**: Internal endpoint primarily utilized by the `BookingService` to hydrate user profile information (like email address) before queuing notification tasks.
+| Details | Description |
+|---|---|
+| **Endpoint** | `GET /api/v1/auth/users/:id` |
+| **Description** | Internal endpoint utilized heavily by downstream microservices (like `BookingService`) to dynamically hydrate user profile information (such as email addresses) before enqueuing notification tasks. |
+| **Auth Required** | `Internal Zero-Trust` |

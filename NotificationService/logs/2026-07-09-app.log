@@ -1,0 +1,9 @@
+{"level":"info","message":"Server is running on http://localhost:3002","timestamp":"07-09-2026 21:38:32","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Press Ctrl+C to stop the server.","timestamp":"07-09-2026 21:38:32","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Server is running on http://localhost:3004","timestamp":"07-09-2026 21:39:03","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Press Ctrl+C to stop the server.","timestamp":"07-09-2026 21:39:03","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Email sent","timestamp":"07-09-2026 21:39:48","correlationId":"d17ae573-0cf8-4ca4-a8d6-fc8bfbf3ac39","data":{"to":"test5@example.com","subject":"Your Booking is Confirmed!"}}
+{"level":"info","message":"Email sent successfully","timestamp":"07-09-2026 21:39:48","correlationId":"d17ae573-0cf8-4ca4-a8d6-fc8bfbf3ac39","data":{"to":"test5@example.com","subject":"Your Booking is Confirmed!"}}
+{"level":"info","message":"Email processor completed successfully","timestamp":"07-09-2026 21:39:48","correlationId":"unknown-error-while-creating-correlation-id","data":{"jobId":"269"}}
+{"level":"info","message":"Server is running on http://localhost:3004","timestamp":"07-09-2026 21:58:08","correlationId":"unknown-error-while-creating-correlation-id","data":{}}
+{"level":"info","message":"Press Ctrl+C to stop the server.","timestamp":"07-09-2026 21:58:08","correlationId":"unknown-error-while-creating-correlation-id","data":{}}

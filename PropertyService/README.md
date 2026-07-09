@@ -33,23 +33,33 @@ Because property creation implies hosting privileges, the Property Service does 
 ## API Documentation
 
 ### 1. Create a Property
-- **Endpoint**: `POST /api/v1/properties`
-- **Description**: Allows an authorized host or admin to create a new listing. The `hostId` is securely injected server-side.
-- **Body payload**:
-  ```json
-  {
-    "name": "Luxury Oceanfront Villa",
-    "description": "A beautiful villa on the beach",
-    "addressId": 12,
-    "pricePerNight": 450.00,
-    "maxGuests": 6
-  }
-  ```
+| Details | Description |
+|---|---|
+| **Endpoint** | `POST /api/v1/properties` |
+| **Description** | Allows an authorized host or admin to create a new listing. The `hostId` is securely injected server-side to prevent spoofing. |
+| **Auth Required** | `HOST` or `ADMIN` Token |
+
+**Request Payload:**
+```json
+{
+  "name": "Luxury Oceanfront Villa",
+  "description": "A beautiful villa on the beach",
+  "addressId": 12,
+  "pricePerNight": 450.00,
+  "maxGuests": 6
+}
+```
 
 ### 2. Fetch All Properties
-- **Endpoint**: `GET /api/v1/properties`
-- **Description**: A public endpoint retrieving a list of all active properties available for booking.
+| Details | Description |
+|---|---|
+| **Endpoint** | `GET /api/v1/properties` |
+| **Description** | A public endpoint retrieving a list of all active properties available for booking. |
+| **Auth Required** | `None` |
 
 ### 3. Fetch Single Property Details
-- **Endpoint**: `GET /api/v1/properties/:id`
-- **Description**: Public endpoint to fetch comprehensive details of a specific property listing. Used extensively by the `BookingService` prior to executing a lock.
+| Details | Description |
+|---|---|
+| **Endpoint** | `GET /api/v1/properties/:id` |
+| **Description** | Public endpoint to fetch comprehensive details of a specific property listing. Used extensively by the `BookingService` prior to executing a distributed lock. |
+| **Auth Required** | `None` |
