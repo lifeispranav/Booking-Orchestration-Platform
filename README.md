@@ -11,9 +11,9 @@ Built with Node.js, TypeScript, Express, Sequelize, Prisma, Redis (Redlock + Bul
 ```mermaid
 graph TD
     %% Node Definitions with Distinct Shapes
-    Client([📱 Client Application])
+    Client([Client Application])
     
-    Gateway{{"UserService (API Gateway)"}}
+    Gateway["UserService (API Gateway)"]
     BookingSvc["BookingService (Orchestrator)"]
     PropertySvc["PropertyService (Listings)"]
     NotifSvc["NotificationService (Worker)"]
