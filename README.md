@@ -9,50 +9,35 @@ Built with Node.js, TypeScript, Express, Sequelize, Prisma, Redis (Redlock + Bul
 ## High-Level Architecture
 
 ```mermaid
-flowchart TD
-    %% Custom Styling
-    classDef client fill:#f9f9f9,stroke:#333,stroke-width:2px,color:#333;
-    classDef gateway fill:#ff9f43,stroke:#d35400,stroke-width:3px,color:#fff,font-weight:bold;
-    classDef service fill:#0984e3,stroke:#006266,stroke-width:2px,color:#fff;
-    classDef db fill:#00b894,stroke:#008b74,stroke-width:2px,color:#fff;
-    classDef cache fill:#d63031,stroke:#b33939,stroke-width:2px,color:#fff;
-    classDef queue fill:#6c5ce7,stroke:#4834d4,stroke-width:2px,color:#fff;
+graph TD
+    %% Node Definitions with Distinct Shapes
+    Client([📱 Client Application])
+    
+    Gateway{{"UserService (API Gateway)"}}
+    BookingSvc["BookingService (Orchestrator)"]
+    PropertySvc["PropertyService (Listings)"]
+    NotifSvc["NotificationService (Worker)"]
+    
+    UserDB[(MySQL: Users)]
+    BookingDB[(MySQL: Bookings)]
+    PropertyDB[(MySQL: Properties)]
+    
+    Redis[(Redis Cache & Redlock)]
+    BullMQ>BullMQ Message Queue]
 
-    Client((📱 Client App)):::client
-
-    subgraph "External Boundary"
-        Gateway{"UserService<br/>(API Gateway :3000)"}:::gateway
-    end
-
-    subgraph "Internal Compute Layer"
-        BookingSvc["BookingService<br/>(Orchestrator :3001)"]:::service
-        PropertySvc["PropertyService<br/>(Listings :3002)"]:::service
-        NotifSvc["NotificationService<br/>(Worker Node :3004)"]:::service
-    end
-
-    subgraph "State & Data Layer"
-        UserDB[(MySQL<br/>Users)]:::db
-        BookingDB[(MySQL<br/>Bookings)]:::db
-        PropertyDB[(MySQL<br/>Properties)]:::db
-        Redis[(Redis<br/>Locks)]:::cache
-        BullMQ[/"BullMQ<br/>(Queue)"/]:::queue
-    end
-
-    %% Routing
-    Client == "HTTP / Bearer JWT" ==> Gateway
-    Gateway -- "Proxies /bookings" --> BookingSvc
-    Gateway -- "Proxies /properties" --> PropertySvc
-
-    %% Internal Communication
-    BookingSvc -. "Hydrate User Data" .-> Gateway
-    BookingSvc -. "Validate Property" .-> PropertySvc
-
-    %% State Management
-    BookingSvc == "Acquires Redlock" ==> Redis
-    BookingSvc == "Enqueues Email" ==> BullMQ
-    BullMQ -. "Consumes Job" .-> NotifSvc
-
-    %% Database Connections
+    %% Connections
+    Client -->|HTTP Requests| Gateway
+    
+    Gateway -->|Proxy /bookings| BookingSvc
+    Gateway -->|Proxy /properties| PropertySvc
+    
+    BookingSvc -.->|GET /users/:id| Gateway
+    BookingSvc -.->|GET /properties/:id| PropertySvc
+    
+    BookingSvc -->|Acquire Lock| Redis
+    BookingSvc -->|Enqueue Job| BullMQ
+    BullMQ -->|Consume Job| NotifSvc
+    
     Gateway --> UserDB
     BookingSvc --> BookingDB
     PropertySvc --> PropertyDB
