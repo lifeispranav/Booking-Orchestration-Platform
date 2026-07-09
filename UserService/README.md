@@ -196,9 +196,27 @@ Retrieve the profile of the currently authenticated user.
 
 #### `GET /api/v1/auth/users/:id`
 
-Internal endpoint consumed by the `BookingService` to hydrate user details (e.g., email address) before queuing notification jobs. Not intended for external client use.
+Internal endpoint consumed by the `BookingService` to hydrate user details (e.g., email address) before queuing notification jobs. Not intended for direct external client use.
 
-**Auth Required**: None (internal trust boundary)
+**Auth Required**: None (internal trust boundary — called only by downstream services)
+
+**Response** (`200 OK`):
+```json
+{
+  "success": true,
+  "message": "User found",
+  "data": {
+    "id": 1,
+    "email": "john@example.com",
+    "firstName": "John",
+    "lastName": "Doe",
+    "role": "GUEST"
+  }
+}
+```
+
+**Error Cases**:
+- `404` - User not found
 
 ---
 
@@ -304,10 +322,10 @@ Cancel an existing booking. Users can only cancel their own bookings. Admins can
 
 ### Health Check Routes
 
-| Method | Endpoint | Description |
-|---|---|---|
-| `GET` | `/api/v1/ping` | Returns a simple pong response |
-| `GET` | `/health` | Returns service name, uptime, and timestamp |
+| Method | Endpoint | Auth | Description |
+|---|---|---|---|
+| `GET` | `/ping` | None | Root-level liveness probe (mounted outside `/api`) |
+| `GET` | `/health` | None | Returns service name, process uptime, and UTC timestamp |
 
 ---
 
