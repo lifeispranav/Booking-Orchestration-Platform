@@ -1,60 +1,154 @@
 # Booking Orchestration Platform
 
-A highly scalable, robust, and resilient 4-tier microservices architecture designed to orchestrate the complex workflows of a modern booking platform (like Airbnb). Built with Node.js, TypeScript, Express, Redis, MySQL, and BullMQ, this platform demonstrates advanced concepts in distributed systems, high concurrency management, pessimistic locking, request tracing, and solid structural patterns.
+A production-grade, distributed microservices architecture built to orchestrate high-concurrency booking workflows. The system is designed around four independently deployable services communicating over HTTP and Redis message queues, with strong guarantees around data consistency, race condition prevention, and end-to-end request traceability.
 
-## High-Level Architecture (HLD)
+Built with Node.js, TypeScript, Express, Sequelize, Prisma, Redis (Redlock + BullMQ), and MySQL.
 
-The platform is divided into four distinct, loosely-coupled microservices interacting via an API Gateway and asynchronous Redis queues:
+---
+
+## High-Level Architecture
 
 ```mermaid
 graph TD
-    Client((Client)) -->|HTTP Requests| API_Gateway[UserService / API Gateway <br/> Port: 3000]
-    
-    API_Gateway -->|Proxies /bookings| Booking_Service[BookingService <br/> Port: 3001]
-    API_Gateway -->|Proxies /properties| Property_Service[PropertyService <br/> Port: 3002]
-    
-    Booking_Service -.->|HTTP GET /users/:id| API_Gateway
-    Booking_Service -.->|HTTP GET /properties/:id| Property_Service
-    
-    Booking_Service -->|Redis Distributed Lock| Redis[(Redis <br/> Port: 6379)]
-    Booking_Service -->|Enqueues Job| Redis
-    
-    Redis -->|Consumes Job| Notification_Service[NotificationService <br/> Port: 3004]
-    
-    API_Gateway --> UserDB[(User MySQL DB)]
-    Booking_Service --> BookingDB[(Booking MySQL DB)]
-    Property_Service --> PropertyDB[(Property MySQL DB)]
+    Client((Client)) -->|All HTTP Traffic| Gateway["UserService<br/>API Gateway<br/>Port 3000"]
+
+    Gateway -->|Proxy: /bookings<br/>Headers: x-user-id, x-user-role,<br/>x-correlation-id| BookingSvc["BookingService<br/>Port 3001"]
+    Gateway -->|Proxy: /properties<br/>Headers: x-user-id, x-user-role| PropertySvc["PropertyService<br/>Port 3002"]
+
+    BookingSvc -.->|GET /users/:id<br/>Hydrate user data| Gateway
+    BookingSvc -.->|GET /properties/:id<br/>Validate property| PropertySvc
+
+    BookingSvc -->|Distributed Lock<br/>Redlock Algorithm| Redis[(Redis<br/>Port 6379)]
+    BookingSvc -->|Enqueue Email Job| BullMQ["BullMQ Queue<br/>in Redis"]
+    BullMQ -->|Worker Consumes Job| NotifSvc["NotificationService<br/>Port 3004"]
+
+    Gateway --> UserDB[(MySQL<br/>airbnb_dev)]
+    BookingSvc --> BookingDB[(MySQL<br/>airbnb_booking_dev)]
+    PropertySvc --> PropertyDB[(MySQL<br/>airbnb_property_dev)]
 ```
 
-### Microservice Breakdown
-1. **UserService (API Gateway)**: Handles user registration, JWT authentication, and acts as the entry point reverse-proxy for the booking and property services.
-2. **PropertyService**: Manages the CRUD operations for properties. Only authorized `HOST` and `ADMIN` users can create properties.
-3. **BookingService**: The core orchestrator. Manages reservations, handles distributed locking to prevent race conditions, and interfaces with the NotificationService queue.
-4. **NotificationService**: A background worker node consuming from a Redis queue to dispatch asynchronous emails (e.g., booking confirmations) using populated templates.
+---
 
-## Key Highlights
+## How Concurrency Is Managed
 
-- **High-Concurrency Management**: Employs distributed pessimistic locking via Redis (`Redlock`) to guarantee that two users attempting to book the exact same property on the exact same dates simultaneously do not result in overlapping bookings or race conditions.
-- **Strict Idempotency & ACID Guarantees**: Prevents duplicate transactions (like double-charging or double-booking due to rapid button clicks) by issuing cryptographic idempotency keys. The confirmation flow uses database-level transactions with pessimistic row locks to ensure absolute ACID compliance.
-- **Inter-Service Authentication & Trust**: Implements a dedicated API Gateway (`UserService`) that authenticates external JWTs and securely forwards trusted identity headers (`x-user-id`, `x-user-role`) to downstream microservices, ensuring hardened zero-trust internal network rules.
-- **Distributed Request Tracing**: Utilizes `async_hooks` (AsyncLocalStorage) to seamlessly propagate a unique `x-correlation-id` across HTTP proxies and asynchronous Redis message queues (BullMQ), allowing end-to-end lifecycle tracing of a single request across multiple microservices.
-- **Fail-Fast Configuration Validation**: Integrates `Zod` environment validation at the startup phase of every microservice to instantly crash the service if critical secrets or variables are missing, averting unexpected runtime failures.
+One of the central design challenges in any booking platform is preventing two users from booking the same property for overlapping dates at the exact same time. This platform solves it using a two-phase strategy:
 
-## Interactive API Documentation (Swagger)
+### Phase 1: Distributed Pessimistic Locking (Redlock)
 
-To maintain a clean architectural document, the exhaustive list of API endpoints is dynamically rendered via **Swagger (OpenAPI 3.0)**. 
-
-Since the `UserService` acts as the API Gateway for all external traffic, simply start the application and navigate to:
+When a booking request arrives, the `BookingService` constructs a deterministic lock resource string based on the property ID and the requested date range:
 
 ```
-http://localhost:3000/api-docs
+property:{propertyId}:{checkInDate}:{checkOutDate}
 ```
 
-The Swagger UI provides a beautiful, interactive interface allowing you to dynamically test all routes (Authentication, Properties, Bookings) and securely pass Bearer Tokens.
+It then acquires a distributed lock on this resource using the **Redlock algorithm** across Redis. If a second concurrent request targets the same property and overlapping dates, it will be blocked at the lock acquisition layer and will fail gracefully with a conflict error.
 
-## Run the Application Locally
+### Phase 2: Double-Check After Lock
 
-1. Ensure MySQL and Redis are running locally.
-2. Create the necessary databases for the services (`airbnb_dev`, `airbnb_booking_dev`, `airbnb_property_dev`).
-3. Run `npm install` and `npm run dev` in all four directories sequentially.
-4. Access the API gateway on `http://localhost:3000`.
+Even after acquiring the lock, the service performs a second database query (`getOverlappingBookings`) to verify that no confirmed booking was inserted in the gap between the initial check and the lock acquisition. This double-check pattern eliminates any remaining window for race conditions.
+
+### Idempotency Keys (Preventing Double Submissions)
+
+The booking flow is split into two steps: **create** and **confirm**. The create step returns a cryptographic `idempotencyKey`. The confirm step uses a database transaction with a `SELECT ... FOR UPDATE` (pessimistic row-level lock) on the idempotency key row. If the key is already marked as `finalized`, the request is rejected. This guarantees that even if a user double-clicks the confirm button, the booking is only finalized once.
+
+---
+
+## Service Breakdown
+
+| Service | Port | ORM | Database | Role |
+|---|---|---|---|---|
+| **UserService** | 3000 | Sequelize | `airbnb_dev` | API Gateway, Authentication, Proxy |
+| **BookingService** | 3001 | Prisma | `airbnb_booking_dev` | Reservations, Locking, Idempotency |
+| **PropertyService** | 3002 | Sequelize | `airbnb_property_dev` | Property Listings, RBAC |
+| **NotificationService** | 3004 | None | None | Async Email Worker (BullMQ) |
+
+---
+
+## Cross-Cutting Concerns
+
+### Distributed Request Tracing
+
+Every incoming request to the API Gateway is assigned a `correlationId` (UUID v4) via the `attachCorrelationMiddleware`. This ID is stored in Node.js `AsyncLocalStorage` and forwarded as an `x-correlation-id` header to every downstream service. When the `BookingService` enqueues an email job into BullMQ, the `correlationId` is embedded in the job payload. The `NotificationService` worker extracts it and re-mounts it into its own `AsyncLocalStorage` context, ensuring that every log line across every service for a single user action shares the same trace ID.
+
+### Fail-Fast Environment Validation
+
+All four services validate their environment variables at startup using `Zod` schemas. If a required variable (like `JWT_SECRET`, `DATABASE_URL`, or `MAILER_PASS`) is missing or malformed, the process exits immediately with a descriptive error rather than failing unpredictably at runtime.
+
+### Standardized Error Handling
+
+All services use a shared pattern of custom error classes (`BadRequestError`, `NotFoundError`, `UnauthorizedError`, `ConflictError`, `InternalServerError`) that extend a base `AppError` class. A centralized `genericErrorHandler` middleware at the bottom of each Express stack catches these errors and returns consistent JSON responses with appropriate HTTP status codes.
+
+---
+
+## Complete API Reference
+
+All external traffic enters through the **UserService API Gateway** at `http://localhost:3000`. Interactive Swagger documentation is available at `http://localhost:3000/api-docs`.
+
+### Authentication
+
+| Method | Endpoint | Auth | Description |
+|---|---|---|---|
+| `POST` | `/api/v1/auth/register` | None | Register a new user account |
+| `POST` | `/api/v1/auth/login` | None | Authenticate and receive a JWT |
+| `GET` | `/api/v1/auth/profile` | Bearer JWT | Get the authenticated user's profile |
+| `GET` | `/api/v1/auth/users/:id` | Internal | Fetch user by ID (used by downstream services) |
+
+### Properties
+
+| Method | Endpoint | Auth | Description |
+|---|---|---|---|
+| `GET` | `/api/v1/properties` | None | List all active properties |
+| `GET` | `/api/v1/properties/:id` | None | Get a single property by ID |
+| `POST` | `/api/v1/properties` | Bearer JWT (HOST/ADMIN) | Create a new property listing |
+
+### Bookings
+
+| Method | Endpoint | Auth | Description |
+|---|---|---|---|
+| `POST` | `/api/v1/bookings` | Bearer JWT | Create a booking (acquires lock, returns idempotencyKey) |
+| `POST` | `/api/v1/bookings/confirm/:idempotencyKey` | Bearer JWT | Confirm a pending booking within an ACID transaction |
+| `GET` | `/api/v1/bookings/:id` | Bearer JWT | Get a specific booking by ID |
+| `GET` | `/api/v1/bookings/user/:userId` | Bearer JWT (Owner/ADMIN) | Get all bookings for a user |
+| `POST` | `/api/v1/bookings/cancel/:id` | Bearer JWT (Owner/ADMIN) | Cancel a booking |
+
+### Health Checks
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/api/v1/ping` | Gateway liveness probe |
+| `GET` | `/health` | Gateway health check with uptime and timestamp |
+
+---
+
+## Running Locally
+
+```bash
+# Prerequisites: MySQL and Redis must be running locally.
+
+# 1. Create databases
+mysql -u root -e "CREATE DATABASE airbnb_dev; CREATE DATABASE airbnb_booking_dev; CREATE DATABASE airbnb_property_dev;"
+
+# 2. Start each service (in separate terminals)
+cd UserService && npm install && npm run dev
+cd BookingService && npm install && npx prisma migrate dev && npm run dev
+cd PropertyService && npm install && npm run dev
+cd NotificationService && npm install && npm run dev
+```
+
+---
+
+## Technology Stack
+
+| Layer | Technology |
+|---|---|
+| Language | TypeScript (Node.js) |
+| HTTP Framework | Express.js |
+| ORM | Sequelize (User, Property), Prisma (Booking) |
+| Database | MySQL |
+| Cache / Queue | Redis |
+| Distributed Lock | Redlock |
+| Message Queue | BullMQ |
+| Validation | Zod |
+| Auth | JWT (jsonwebtoken) + bcrypt |
+| Logging | Winston (daily rotate) |
+| API Docs | Swagger (OpenAPI 3.0) |
